@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:">
+<meta name="description" content="Download Control Room for Mac and open it for the first time.">
+<title>Control Room for Mac</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #fafafa; --card: #ffffff; --text: #18181b; --muted: #5f5f68; --line: #e4e4e7;
+    --accent: #18181b; --on-accent: #ffffff; --ok: #15803d; --warn-bg: #fff7e6; --warn-line: #f0c36d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #09090b; --card: #131316; --text: #fafafa; --muted: #a8a8b3; --line: #2a2a30;
+      --accent: #fafafa; --on-accent: #09090b; --ok: #4ade80; --warn-bg: #2a2110; --warn-line: #7a5a1c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body { font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 0 0 12px; }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  p { margin: 0 0 12px; }
+  .lead { color: var(--muted); font-size: 17px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 16px; margin: 20px 0; }
+  .button { display: inline-block; padding: 12px 20px; border-radius: 10px; background: var(--accent); color: var(--on-accent);
+    text-decoration: none; font-weight: 600; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+  .button.secondary { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .small { font-size: 14px; color: var(--muted); }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+  .hash { word-break: break-all; }
+  ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: step; }
+  ol.steps > li { counter-increment: step; position: relative; padding: 0 0 0 44px; margin: 0 0 18px; }
+  ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; }
+  .quote { border-left: 3px solid var(--line); padding: 4px 0 4px 12px; margin: 8px 0; color: var(--muted); }
+  .warn { background: var(--warn-bg); border-color: var(--warn-line); }
+  .stepper-nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
+  .dots { display: flex; gap: 6px; margin: 0 0 14px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .dot.on { background: var(--accent); }
+  details { border-top: 1px solid var(--line); padding: 12px 0; }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; }
+  details > div { padding-top: 10px; }
+  ul { padding-left: 20px; margin: 0 0 12px; }
+  li { margin: 0 0 4px; }
+  a { color: var(--text); text-underline-offset: 2px; }
+  a.button { color: var(--on-accent); }
+  a.button.secondary { color: var(--text); }
+  [hidden] { display: none !important; }
+  .other { margin-top: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Control Room for Mac</h1>
+  <p class="lead">Keep track of the projects you build with Claude Code, on your own Mac. Free.</p>
+
+  <!-- Step 1: download -->
+  <section class="card" id="download" aria-labelledby="dl-head">
+    <h2 id="dl-head">Do this first: download it</h2>
+    <p id="loading">Finding the newest version…</p>
+    <div id="offer" hidden>
+      <p id="which"></p>
+      <p><a class="button" id="main-link" href="#">Download</a></p>
+      <p class="small" id="main-meta"></p>
+      <p class="small other" id="other-line"></p>
+    </div>
+    <div id="failed" hidden>
+      <p>The list of downloads could not be read just now. Try reloading this page in a minute.</p>
+      <p class="small">If it keeps happening, ask whoever sent you this link.</p>
+    </div>
+  </section>
+
+  <!-- Step 2: first open, one step at a time -->
+  <section class="card" id="first-open" aria-labelledby="fo-head">
+    <h2 id="fo-head">Then: open it the first time</h2>
+    <p class="small">About 3 minutes, once. After this it opens like any other app.</p>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div id="stepper" aria-live="polite"></div>
+    <div class="stepper-nav">
+      <button class="button secondary" id="back" type="button">Back</button>
+      <button class="button" id="next" type="button">Next step</button>
+      <span class="small" id="where"></span>
+    </div>
+    <p class="small" style="margin-top:12px"><a href="#" id="show-all">Show all the steps at once</a></p>
+  </section>
+
+  <!-- Everything else, parked -->
+  <section aria-labelledby="more-head">
+    <h2 id="more-head">Before you start, if you want to know</h2>
+
+    <details>
+      <summary>Why macOS warns you: the app is not signed by Apple</summary>
+      <div>
+        <p>Control Room is not signed with an Apple Developer ID and has not been checked by Apple (Apple calls this
+          "notarised"). That is why your Mac says it cannot check it, and why you open it once through System Settings.</p>
+        <p>What that means for you:</p>
+        <ul>
+          <li>Apple has not looked at this app. You are trusting whoever gave you this link.</li>
+          <li>The app is the same file for everyone. Its fingerprint (sha256) is listed next to each download, so you
+            can check your copy is that file: in Terminal, <code>shasum -a 256 ~/Downloads/Control-Room-*.dmg</code>.</li>
+          <li>Updates come from the same place as this page. The app checks each update's fingerprint before it
+            installs it.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>What it installs and asks for</summary>
+      <div>
+        <ul>
+          <li><strong>Claude Code</strong>, Anthropic's own app, into <code>~/.local</code>. Skipped if you have it.</li>
+          <li><strong>git and GitHub's sign-in helper (gh)</strong>, into Control Room's own folder.</li>
+          <li><strong>A built-in VS Code</strong> (about 260 MB download), so you never leave the app.</li>
+          <li><strong>Open at login</strong>: it asks; you can say no.</li>
+          <li><strong>Notifications</strong>: optional, only when something needs you.</li>
+        </ul>
+        <p>Your data stays on this Mac, in <code>~/Library/Application Support/Control Room</code>. New projects go in
+          <code>~/Control Room Projects</code>. No admin password is needed.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>What it costs: nothing (you need your own Claude plan)</summary>
+      <div>
+        <p>Control Room is free. It works with <strong>your own Claude plan</strong> (Pro or Max): you sign in to Claude
+          Code yourself, on Anthropic's own page. Control Room never sees your password.</p>
+        <p>A few features start Claude by themselves in the background: <em>Run with Claude</em>, the Claude panel's
+          <em>Ask</em> and <em>Make changes</em>, and background handovers. In this downloaded app they need your own
+          <strong>Anthropic API key</strong> (paid per use, from Anthropic's Console), kept in your Mac's Keychain.
+          Without one, each of those offers "Open in Claude Code" instead, which uses your plan as normal.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>How to remove it</summary>
+      <div>
+        <ol>
+          <li>Quit it: the Control Room icon in the menu bar, then Quit.</li>
+          <li>Drag Control Room from Applications to the Bin.</li>
+          <li>Delete its data: in Finder, Go, Go to Folder, type <code>~/Library/Application Support</code>, and drag the
+            <code>Control Room</code> folder to the Bin.</li>
+          <li>Only if you want your projects gone too: drag <code>~/Control Room Projects</code> to the Bin.</li>
+        </ol>
+        <p class="small">Claude Code stays on your Mac; it has its own way to remove it in Anthropic's documentation.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Which Mac do I have?</summary>
+      <div>
+        <p>Apple menu, About This Mac. If it says <strong>Chip: Apple M…</strong>, choose "Apple chip". If it says
+          <strong>Processor: Intel</strong>, choose "Intel".</p>
+        <p class="small" id="min-macos">Needs macOS 13 or newer.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>All downloads and fingerprints</summary>
+      <div id="all-files"><p class="small">Loading…</p></div>
+    </details>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var LABEL = { arm64: 'Apple chip (M1 and later)', x64: 'Intel' };
+
+  function mb(bytes) { return Math.round(bytes / 1e6) + ' MB'; }
+  function el(id) { return document.getElementById(id); }
+  function text(node, s) { node.textContent = s; return node; }
+  function safeUrl(u) {
+    try {
+      var x = new URL(u, location.href);
+      return x.protocol === 'https:' || x.origin === location.origin ? x.href : null;
+    } catch (e) { return null; }
+  }
+
+  // Which processor: Chromium browsers say so when asked; otherwise the graphics name gives Apple chips away.
+  function detectArch() {
+    var uad = navigator.userAgentData;
+    if (uad && uad.getHighEntropyValues) {
+      return uad.getHighEntropyValues(['architecture']).then(function (v) {
+        if (v.architecture === 'arm') return 'arm64';
+        if (v.architecture === 'x86') return 'x64';
+        return webglGuess();
+      }, webglGuess);
+    }
+    return Promise.resolve(webglGuess());
+  }
+  function webglGuess() {
+    if (!/Mac/.test(navigator.platform || navigator.userAgent)) return null;
+    try {
+      var c = document.createElement('canvas');
+      var gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+      if (!gl) return null;
+      var ext = gl.getExtension('WEBGL_debug_renderer_info');
+      var r = String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+      if (/Apple M\d|Apple GPU/i.test(r)) return 'arm64';
+      if (/Intel|AMD|Radeon|NVIDIA/i.test(r)) return 'x64';
+    } catch (e) { /* no guess */ }
+    return null;
+  }
+
+  function showOffer(m, arch) {
+    var files = (m.files || []).filter(function (f) { return f && (f.arch === 'arm64' || f.arch === 'x64') && safeUrl(f.url); });
+    if (!files.length) throw new Error('no files');
+    var byArch = {};
+    files.forEach(function (f) { byArch[f.arch] = f; });
+    var main = byArch[arch] || byArch.arm64 || files[0];
+    var other = files.filter(function (f) { return f !== main; })[0];
+    text(el('which'), arch
+      ? 'This looks like a Mac with ' + (arch === 'arm64' ? 'an Apple chip' : 'an Intel processor') + '.'
+      : 'Most Macs from 2020 on have an Apple chip. Not sure? See "Which Mac do I have?" below.');
+    var a = el('main-link');
+    a.href = safeUrl(main.url);
+    a.setAttribute('download', main.name);
+    text(a, 'Download for ' + LABEL[main.arch] + ' (' + mb(main.size) + ')');
+    text(el('main-meta'), 'Version ' + m.version + ', ' + m.date + '. Needs macOS ' + m.minimumMacOS + ' or newer.');
+    var line = el('other-line');
+    line.textContent = '';
+    if (other) {
+      line.appendChild(document.createTextNode('Other Mac? '));
+      var o = document.createElement('a');
+      o.href = safeUrl(other.url);
+      o.setAttribute('download', other.name);
+      o.textContent = 'Download for ' + LABEL[other.arch] + ' (' + mb(other.size) + ')';
+      line.appendChild(o);
+    }
+    if (m.minimumMacOS) text(el('min-macos'), 'Needs macOS ' + m.minimumMacOS + ' or newer.');
+    var all = el('all-files');
+    all.textContent = '';
+    files.forEach(function (f) {
+      var p = document.createElement('p');
+      var h = document.createElement('strong');
+      h.textContent = LABEL[f.arch] + ': ';
+      p.appendChild(h);
+      var link = document.createElement('a');
+      link.href = safeUrl(f.url);
+      link.textContent = f.name;
+      p.appendChild(link);
+      p.appendChild(document.createTextNode(' (' + mb(f.size) + ')'));
+      p.appendChild(document.createElement('br'));
+      var s = document.createElement('span');
+      s.className = 'mono hash small';
+      s.textContent = 'sha256 ' + f.sha256;
+      p.appendChild(s);
+      all.appendChild(p);
+    });
+    if (m.notes) {
+      var n = document.createElement('p');
+      n.className = 'small';
+      n.textContent = 'What is new: ' + m.notes;
+      all.appendChild(n);
+    }
+    el('loading').hidden = true;
+    el('offer').hidden = false;
+  }
+
+  function failed() {
+    el('loading').hidden = true;
+    el('failed').hidden = false;
+    text(el('all-files'), 'Not available right now.');
+  }
+
+  fetch('manifest.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (m) {
+      if (!m || m.schema !== 1 || !Array.isArray(m.files)) throw new Error('bad manifest');
+      return detectArch().then(function (arch) { showOffer(m, arch); });
+    })
+    .catch(failed);
+
+  // The first open, one step at a time (Apple's own words in quotes; checked against support.apple.com 102445 and
+  // the Mac User Guide "Open a Mac app from an unknown developer", 4 Dec 2026).
+  var STEPS = [
+    { h: 'Open the download', b: ['Double-click the file you downloaded (in Downloads). A window opens showing Control Room and an Applications folder.'] },
+    { h: 'Drag Control Room to Applications', b: ['Drag the Control Room icon onto the Applications folder in that window.',
+        'Why: updates only work when the app is in Applications. Run from the download window, it cannot update itself.'] },
+    { h: 'Try to open it once', b: ['Open your Applications folder and double-click Control Room.',
+        'Your Mac says it cannot check the app, something like:',
+        { q: 'Apple cannot check “Control Room” for malicious software.' },
+        'Press Done. Do not press Move to Trash. (Right-click, Open no longer gets round this on current macOS.)'] },
+    { h: 'Open System Settings, Privacy & Security', b: ['Apple menu, System Settings, then Privacy & Security in the sidebar.',
+        'Scroll down to the Security section. You will see a line saying Control Room was blocked.'] },
+    { h: 'Press Open Anyway', b: ['Press Open Anyway next to that line.',
+        'This button is there for about an hour after you tried to open the app. If you do not see it, do step 3 again.'] },
+    { h: 'Confirm with your Mac password', b: ['Your Mac asks once more. Press Open Anyway (or Open), then enter your Mac login password and press OK.',
+        'Done: Control Room opens and starts its own short set-up. From now on it opens like any other app.'] },
+  ];
+  var at = 0;
+  var showAll = false;
+
+  function renderStep(i) {
+    var s = STEPS[i];
+    var wrap = document.createElement('div');
+    var h = document.createElement('h3');
+    h.textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length + ': ' + s.h;
+    wrap.appendChild(h);
+    s.b.forEach(function (x) {
+      var p = document.createElement('p');
+      if (typeof x === 'string') p.textContent = x;
+      else { p.className = 'quote'; p.textContent = x.q; }
+      wrap.appendChild(p);
+    });
+    return wrap;
+  }
+
+  function render() {
+    var box = el('stepper');
+    box.textContent = '';
+    var dots = el('dots');
+    dots.textContent = '';
+    if (showAll) {
+      var ol = document.createElement('ol');
+      ol.className = 'steps';
+      STEPS.forEach(function (_s, i) {
+        var li = document.createElement('li');
+        li.appendChild(renderStep(i));
+        ol.appendChild(li);
+      });
+      box.appendChild(ol);
+      el('back').hidden = true;
+      el('next').hidden = true;
+      el('where').textContent = '';
+      text(el('show-all'), 'Show one step at a time');
+      return;
+    }
+    STEPS.forEach(function (_s, i) {
+      var d = document.createElement('span');
+      d.className = 'dot' + (i <= at ? ' on' : '');
+      dots.appendChild(d);
+    });
+    box.appendChild(renderStep(at));
+    el('back').hidden = at === 0;
+    el('next').hidden = false;
+    text(el('next'), at === STEPS.length - 1 ? 'Start again' : 'Next: ' + STEPS[at + 1].h);
+    el('where').textContent = '';
+    text(el('show-all'), 'Show all the steps at once');
+  }
+
+  el('next').addEventListener('click', function () { at = at === STEPS.length - 1 ? 0 : at + 1; render(); });
+  el('back').addEventListener('click', function () { if (at > 0) at--; render(); });
+  el('show-all').addEventListener('click', function (e) { e.preventDefault(); showAll = !showAll; render(); });
+  render();
+})();
+</script>
+</body>
+</html>
