@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "app": "Control Room",
+  "version": "0.2.0",
+  "date": "2026-12-07",
+  "minimumMacOS": "13.0",
+  "notes": "First test version for friends.\n\n- Add your own projects from GitHub or from a folder on your Mac, and keep track of them in one place.\n- Open any project in Claude Code with your own Claude plan.\n- The first time you open the app, macOS asks you to allow it: System Settings, Privacy & Security, Open Anyway.",
+  "files": [
+    {
+      "arch": "arm64",
+      "name": "Control-Room-0.2.0-arm64.dmg",
+      "size": 170497396,
+      "sha256": "3e0862d04028cebf73427d647a136f623574014eaac86afda842ea89822cabc4",
+      "url": "https://github.com/mattjmurph98/control-room-downloads/releases/download/v0.2.0/Control-Room-0.2.0-arm64.dmg"
+    },
+    {
+      "arch": "x64",
+      "name": "Control-Room-0.2.0-x64.dmg",
+      "size": 179991097,
+      "sha256": "55ef65b30ba2b02d557b25881862417be610fbb22e044d382bef70e4a09e122b",
+      "url": "https://github.com/mattjmurph98/control-room-downloads/releases/download/v0.2.0/Control-Room-0.2.0-x64.dmg"
+    }
+  ]
+}
