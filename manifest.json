@@ -1,31 +1,31 @@
 {
   "schema": 1,
   "app": "Control Room",
-  "version": "0.4.0",
-  "date": "2026-12-18",
+  "version": "0.5.0",
+  "date": "2026-12-19",
   "minimumMacOS": "13.0",
-  "notes": "Version 0.4.0.\n\n- Everything runs on your own Claude subscription. No API key, ever.\n- Control Room never starts Claude by itself: each button opens your own Claude Code with the prompt ready, you press Enter, and the result comes back to Control Room.\n- The Claude panel works the same way: ask as usual, press Enter in Claude Code, and the answer appears in the panel.\n- Handovers, the brief, reading checks, importing to-dos, receipts and email drafts all work this way.",
+  "notes": "Version 0.5.0.\n\n- One press and Claude starts working. When you set up, link your Claude and press Allow once. After that, every Claude button starts your own Claude Code straight away, in \"Claude at work\" at the bottom of the screen.\n- You see it working, can type to it and can stop it. It runs on your own Claude plan, and Control Room never sees your sign-in.\n- Results come back into Control Room by themselves: tasks, plans, handovers, the brief, checks, the Claude panel's answers.\n- If Claude asks whether to trust a folder, choose Yes only if it is your own project.\n- Changed your mind? Project menu, \"Claude on this Mac\".",
   "files": [
     {
       "arch": "arm64",
-      "name": "Control-Room-0.4.0-arm64.dmg",
-      "size": 170673092,
-      "sha256": "3a84fc9ac4b3859482dfb60374ca5a8d6091843263da18e4c6fefff1c020008d",
-      "url": "https://github.com/mattjmurph98/control-room-downloads/releases/download/v0.4.0/Control-Room-0.4.0-arm64.dmg"
+      "name": "Control-Room-0.5.0-arm64.dmg",
+      "size": 170871524,
+      "sha256": "116dcc2e9e6442b10a95f0345aba8defa90d393fe7dff4ce7a7db9374f2abd25",
+      "url": "https://github.com/mattjmurph98/control-room-downloads/releases/download/v0.5.0/Control-Room-0.5.0-arm64.dmg"
     },
     {
       "arch": "x64",
-      "name": "Control-Room-0.4.0-x64.dmg",
-      "size": 180109407,
-      "sha256": "52183db699ffe20c2985312f6d672d827a7966d91df32c933bbb721a6f4cc374",
-      "url": "https://github.com/mattjmurph98/control-room-downloads/releases/download/v0.4.0/Control-Room-0.4.0-x64.dmg"
+      "name": "Control-Room-0.5.0-x64.dmg",
+      "size": 180324104,
+      "sha256": "df0d2b30e5f3435daa3980924efdb70bcfbc1fcfb64a3933a8021b07d0e08f11",
+      "url": "https://github.com/mattjmurph98/control-room-downloads/releases/download/v0.5.0/Control-Room-0.5.0-x64.dmg"
     }
   ],
-  "expires": "2027-12-18T23:40:16.338Z",
+  "expires": "2027-12-19T01:19:52.409Z",
   "signatures": [
     {
       "keyId": "a2417403cdd6f03e",
-      "sig": "cRMjjJVcVv/yENztxyT8KFqvCAcx+NnXVR1aFved7Sy231xyj3G2AWmTTf9f6fG0F+Pc5WddIVbkl/b/cOycCw=="
+      "sig": "lfuQcGev6WWL7QUMBQjUI1N/I8+R0nfir3wiLw+aPwKfxBGXbwmhpNcCjWhHlnGnx4kpwNRCXGIWdnivs2WmDw=="
     }
   ]
 }
